@@ -25,15 +25,19 @@ class CarrinhoDeCompras: # Cria a classe carrinho de compras
         for produto in self.produtos:
             if produto.id == id_produto:
                 self.produtos.remove(produto)
+                # Se o item também estava no carrinho, sai dele para não ficar um produto "fantasma"
+                if produto in self.produtosCarrinho:
+                    self.produtosCarrinho.remove(produto)
                 return True
-            return False
+        return False # só devolve False depois de verificar todos os produtos
         
     def remover_produto_carrinho(self, id_produto):
         for produto in self.produtosCarrinho:
             if produto.id == id_produto:
                 self.produtosCarrinho.remove(produto)
+                produto.quantidade = 0 # zera a quantidade escolhida ao sair do carrinho
                 return True
-            return False
+        return False # só devolve False depois de verificar todos os produtos
             
         
     def adicionar_carrinho(self, id_produto, quantidade): # Método para adicionar ao carrinho

@@ -12,11 +12,3 @@ class Produto: # Cria a classe Produto
         
     def adicionar_quantidade(self, quantidade): # Método para escolher a quantidade
         self.quantidade += quantidade # Como já inicia com a quantidade 1, ele pega a quantidade digitada pelo usuário e adiciona mais 1
-        
-        
-    def listar_produtos(self): # Método para listar os produtos do estoque
-        print("\nProdutos Cadastrados:")
-        self.carrinho.listar_produtos() # Chama o método listar_produtos() da classe CarrinhoDeCompras
-        
-   
-    
